@@ -1,6 +1,6 @@
 # LightEdu
 
-Hệ thống quản lý dạy và học thêm
+Hệ thống quản lý trung tâm dạy thêm, học thêm
 
 ## Yêu cầu
 
@@ -71,7 +71,7 @@ docker compose up --build --watch
 ## Xem bảng và theo dõi dữ liệu
 
 ```bash
-docker compose exec db psql -U postgres -d lightedu
+docker compose exec db psql -U lightedu_user -d lightedu
 ```
 
 ```sql
@@ -86,7 +86,7 @@ SELECT * FROM accounts ORDER BY id;
 
 ```bash
 curl http://localhost:3000
-docker compose exec db psql -U postgres -d lightedu -c '\dt'
+docker compose exec db psql -U lightedu_user -d lightedu -c '\dt'
 ```
 
 Lệnh thứ hai liệt kê các bảng. Bạn sẽ thấy `accounts` và `transfers`.
@@ -112,3 +112,15 @@ docker compose down -v    # XÓA toàn bộ dữ liệu
 ## Lưu ý
 
 `synchronize: true` chỉ dùng ở môi trường phát triển. Trên môi trường thật hãy dùng migration.
+
+## Tạo tài khoản Admin đầu tiên
+
+```bash
+npm run seed:admin
+```
+
+- hoặc nếu dùng docker
+
+```bash
+docker compose exec app node dist/database/seeds/admin.seed.js
+```
