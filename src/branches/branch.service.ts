@@ -17,12 +17,14 @@ export class BranchesService {
     private readonly branches: Repository<Branch>,
   ) {}
 
-  findAll(user: User) {
+  // Lấy danh sách tất cả các cơ sở mà user có trong đấy
+  async findAll(user: User) {
     const ids = user.branches?.map((b) => b.id) ?? [];
-    return this.branches.find({
+    const data = await this.branches.find({
       where: user.role === RoleEnum.ADMIN ? {} : { id: In(ids) },
       order: { name: 'ASC' },
     });
+    return data;
   }
 
   create(dto: CreateBranchCommand) {
@@ -33,6 +35,12 @@ export class BranchesService {
     const branch = await this.branches.findOneBy({ id });
     if (!branch) throw new NotFoundException('Không tìm thấy cơ sở');
     return this.save(this.branches.merge(branch, dto));
+  }
+
+  async assertExists(id: string) {
+    if (!(await this.branches.existsBy({ id }))) {
+      throw new NotFoundException('Không tìm thấy cơ sở');
+    }
   }
 
   private async save(branch: Branch) {

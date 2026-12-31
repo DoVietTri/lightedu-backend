@@ -34,7 +34,13 @@ export class AuthGuard implements CanActivate {
     }
     if (typeof id !== 'string') throw new UnauthorizedException();
 
-    const user = await this.users.findOne({ where: { id, isActive: true } });
+    const user = await this.users.findOne({
+      where: { id, isActive: true },
+      relations: {
+        branches: true,
+      },
+    });
+
     if (!user) throw new UnauthorizedException();
     req.user = user;
 

@@ -11,7 +11,6 @@ import { AuthService } from './auth.service.js';
 import { LoginDto } from './dto/login.dto.js';
 import { AuthGuard } from './guards/auth.guard.js';
 import { Throttle, ThrottlerGuard } from '@nestjs/throttler';
-import type { Request } from 'express';
 import { User } from '../users/entities/user.entity.js';
 import { CurrentUser } from './decorators/current-user.decorator.js';
 

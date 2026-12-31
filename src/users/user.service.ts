@@ -4,7 +4,7 @@ import {
   Injectable,
 } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { User } from './entities/user.entity.js';
+import { RoleEnum, User } from './entities/user.entity.js';
 import { Brackets, In, Repository } from 'typeorm';
 import { CreateUserCommand } from './interfaces/create-user.interface.js';
 import { Branch } from '../branches/entities/branch.entity.js';
@@ -80,5 +80,31 @@ export class UsersService {
       .getManyAndCount();
 
     return { items, total, page, limit, totalPages: Math.ceil(total / limit) };
+  }
+
+  async assignBranch(userId: string, branchId: string) {
+    const isStaff = await this.users.existsBy({
+      id: userId,
+      role: In([RoleEnum.STAFF, RoleEnum.TEACHER]),
+    });
+    if (!isStaff)
+      throw new BadRequestException('Chỉ gán được giáo vụ hoặc giáo viên');
+
+    const assigned = await this.users.existsBy({
+      id: userId,
+      branches: { id: branchId },
+    });
+    if (!assigned) await this.branchesOf(userId).add(branchId);
+  }
+
+  async removeBranch(userId: string, branchId: string) {
+    await this.branchesOf(userId).remove(branchId);
+  }
+
+  private branchesOf(userId: string) {
+    return this.users
+      .createQueryBuilder()
+      .relation(User, 'branches')
+      .of(userId);
   }
 }

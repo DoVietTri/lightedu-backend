@@ -9,5 +9,6 @@ import { UsersService } from './user.service.js';
   imports: [TypeOrmModule.forFeature([User, Branch])],
   controllers: [UsersController],
   providers: [UsersService],
+  exports: [UsersService],
 })
 export class UsersModule {}
