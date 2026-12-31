@@ -9,7 +9,7 @@ import {
 } from 'typeorm';
 import { Branch } from '../../branches/entities/branch.entity.js';
 
-export enum Role {
+export enum RoleEnum {
   ADMIN = 'ADMIN',
   STAFF = 'STAFF',
   TEACHER = 'TEACHER',
@@ -31,8 +31,8 @@ export class User {
   @Column({ name: 'full_name', length: 100 })
   fullName: string;
 
-  @Column({ type: 'enum', enum: Role })
-  role: Role;
+  @Column({ type: 'enum', enum: RoleEnum })
+  role: RoleEnum;
 
   @Column({ name: 'is_active', default: true })
   isActive: boolean;

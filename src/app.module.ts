@@ -6,6 +6,7 @@ import { ConfigModule } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { AuthModule } from './auth/auth.module.js';
 import { UsersModule } from './users/user.module.js';
+import { BranchesModule } from './branches/branch.module.js';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -31,6 +32,7 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
       synchronize: true, // should only turn on local
     }),
     AuthModule,
+    BranchesModule,
     UsersModule,
   ],
   controllers: [AppController],

@@ -1,7 +1,7 @@
 import 'reflect-metadata';
 import * as bcrypt from 'bcryptjs';
 import { DataSource } from 'typeorm';
-import { Role, User } from '../../users/entities/user.entity.js';
+import { RoleEnum, User } from '../../users/entities/user.entity.js';
 import { Branch } from '../../branches/entities/branch.entity.js';
 
 async function seed() {
@@ -31,14 +31,14 @@ async function seed() {
 
   try {
     const users = dataSource.getRepository(User);
-    if (await users.existsBy({ role: Role.ADMIN })) {
+    if (await users.existsBy({ role: RoleEnum.ADMIN })) {
       console.log('Đã có admin, bỏ qua.');
       return;
     }
     await users.save({
       phone: ADMIN_PHONE,
       fullName: 'Quản trị viên',
-      role: Role.ADMIN,
+      role: RoleEnum.ADMIN,
       passwordHash: await bcrypt.hash(ADMIN_PASSWORD, 10),
     });
     console.log('Đã tạo tài khoản admin.');
