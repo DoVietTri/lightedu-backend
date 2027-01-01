@@ -8,6 +8,8 @@ import { AuthModule } from './auth/auth.module.js';
 import { UsersModule } from './users/user.module.js';
 import { BranchesModule } from './branches/branch.module.js';
 import { RoomsModule } from './rooms/room.module.js';
+import { StudentsModule } from './students/student.module.js';
+import { GuardiansModule } from './guardians/guardian.module.js';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -36,6 +38,8 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
     BranchesModule,
     UsersModule,
     RoomsModule,
+    GuardiansModule,
+    StudentsModule,
   ],
   controllers: [AppController],
   providers: [AppService],
