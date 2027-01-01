@@ -1,4 +1,5 @@
 import {
+  BadRequestException,
   ConflictException,
   ForbiddenException,
   Injectable,
@@ -185,5 +186,11 @@ export class StudentsService {
         guardians: { guardian: { phone: row.guardians[0].phone } },
       }),
     });
+  }
+
+  async assertActive(id: string) {
+    if (!(await this.students.existsBy({ id, isActive: true }))) {
+      throw new BadRequestException('Học viên không tồn tại hoặc đã nghỉ');
+    }
   }
 }

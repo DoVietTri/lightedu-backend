@@ -107,4 +107,26 @@ export class UsersService {
       .relation(User, 'branches')
       .of(userId);
   }
+
+  findTeachers(branchId: string) {
+    return this.users.find({
+      where: {
+        role: RoleEnum.TEACHER,
+        isActive: true,
+        branches: { id: branchId },
+      },
+      select: { id: true, fullName: true },
+      order: { fullName: 'ASC' },
+    });
+  }
+
+  async assertTeacher(id: string, branchId: string) {
+    const ok = await this.users.existsBy({
+      id,
+      role: RoleEnum.TEACHER,
+      isActive: true,
+      branches: { id: branchId },
+    });
+    if (!ok) throw new BadRequestException('Giáo viên không thuộc cơ sở này');
+  }
 }

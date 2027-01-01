@@ -10,6 +10,7 @@ import { BranchesModule } from './branches/branch.module.js';
 import { RoomsModule } from './rooms/room.module.js';
 import { StudentsModule } from './students/student.module.js';
 import { GuardiansModule } from './guardians/guardian.module.js';
+import { ClassesModule } from './classes/class.module.js';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -40,6 +41,7 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
     RoomsModule,
     GuardiansModule,
     StudentsModule,
+    ClassesModule,
   ],
   controllers: [AppController],
   providers: [AppService],
