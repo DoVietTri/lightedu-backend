@@ -19,5 +19,6 @@ import { StudentsModule } from '../students/student.module.js';
   ],
   controllers: [ClassesController, EnrollmentsController],
   providers: [ClassesService, EnrollmentsService],
+  exports: [ClassesService],
 })
 export class ClassesModule {}

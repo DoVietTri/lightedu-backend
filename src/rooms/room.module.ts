@@ -9,5 +9,6 @@ import { RoomsService } from './room.service.js';
   imports: [TypeOrmModule.forFeature([Room]), BranchesModule],
   controllers: [RoomsController],
   providers: [RoomsService],
+  exports: [RoomsService],
 })
 export class RoomsModule {}

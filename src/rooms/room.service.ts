@@ -1,4 +1,5 @@
 import {
+  BadRequestException,
   ConflictException,
   ForbiddenException,
   Injectable,
@@ -48,6 +49,14 @@ export class RoomsService {
         throw new ConflictException('Tên phòng đã tồn tại ở cơ sở này');
       }
       throw error;
+    }
+  }
+
+  async assertInBranch(id: string, branchId: string) {
+    if (!(await this.rooms.existsBy({ id, branchId, isActive: true }))) {
+      throw new BadRequestException(
+        'Phòng không thuộc cơ sở này hoặc đã ngừng dùng',
+      );
     }
   }
 }

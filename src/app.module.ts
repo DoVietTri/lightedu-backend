@@ -11,6 +11,7 @@ import { RoomsModule } from './rooms/room.module.js';
 import { StudentsModule } from './students/student.module.js';
 import { GuardiansModule } from './guardians/guardian.module.js';
 import { ClassesModule } from './classes/class.module.js';
+import { SchedulesModule } from './schedules/schedule.module.js';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -42,6 +43,7 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
     GuardiansModule,
     StudentsModule,
     ClassesModule,
+    SchedulesModule,
   ],
   controllers: [AppController],
   providers: [AppService],
