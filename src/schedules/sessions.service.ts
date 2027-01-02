@@ -1,5 +1,6 @@
 import {
   BadRequestException,
+  ForbiddenException,
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
@@ -96,5 +97,23 @@ export class SessionsService {
   private assertTimes(start: string, end: string) {
     if (start >= end)
       throw new BadRequestException('Giờ kết thúc phải sau giờ bắt đầu');
+  }
+
+  // giáo viên dạy thay cũng được điểm danh buổi đó
+  async findForAttendance(id: string, user: User) {
+    const session = await this.sessions.findOne({
+      where: { id },
+      relations: { class: true },
+    });
+    if (!session) throw new NotFoundException('Không tìm thấy buổi học');
+    const allowed =
+      user.role === RoleEnum.ADMIN ||
+      (user.role === RoleEnum.STAFF &&
+        user.branches.some((b) => b.id === session.class.branchId)) ||
+      (user.role === RoleEnum.TEACHER &&
+        (session.substituteId ?? session.class.teacherId) === user.id);
+    if (!allowed)
+      throw new ForbiddenException('Bạn không phụ trách buổi học này');
+    return session;
   }
 }

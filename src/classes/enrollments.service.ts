@@ -114,4 +114,26 @@ export class EnrollmentsService {
       throw error;
     }
   }
+
+  // học viên có ghi danh còn hiệu lực vào ngày đó
+  findOnDate(classId: string, date: string) {
+    return this.enrollments
+      .createQueryBuilder('e')
+      .innerJoin('e.student', 's')
+      .leftJoin('s.guardians', 'link')
+      .leftJoin('link.guardian', 'g')
+      .addSelect([
+        's.id',
+        's.code',
+        's.fullName',
+        'link.studentId',
+        'link.guardianId',
+        'g.id',
+        'g.phone',
+      ])
+      .where('e.classId = :classId AND e.startDate <= :date', { classId, date })
+      .andWhere('(e.endDate IS NULL OR e.endDate >= :date)', { date })
+      .orderBy('s.fullName', 'ASC')
+      .getMany();
+  }
 }
