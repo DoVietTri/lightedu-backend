@@ -1,5 +1,6 @@
-import { ConflictException, Session } from '@nestjs/common';
+import { ConflictException } from '@nestjs/common';
 import { Brackets, EntityManager } from 'typeorm';
+import { Session } from './entities/session.entity.js';
 
 type Slot = {
   id?: string;
